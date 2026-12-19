@@ -9,3 +9,6 @@ The seascape behind a conversation. The beam sweeps across the water in full mot
 
 **Header fade**:
 The transition from the chat header to the scrolling timeline beneath it.
+
+**Frosted glass**:
+The translucent blue finish shared by the composer and the thread details card. The sidebar and model picker use a refracted glass effect.
