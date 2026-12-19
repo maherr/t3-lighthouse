@@ -16,11 +16,16 @@ const fixture = reduced => `<!doctype html>
 <div data-slot="sidebar-wrapper">
   <aside data-slot="sidebar-inner"></aside>
   <div data-chat-header><button data-pressed><svg></svg></button></div>
-  <div class="messages-timeline-scroll"></div>
+  <div data-workspace-area="conversation">
+    <div style="background-color: white"><div class="messages-timeline-scroll"></div></div>
+  </div>
   <form data-chat-composer-form>
     <button type="submit" disabled></button>
     <button type="button" data-popup-open><span></span></button>
     <button type="button" data-popup-open disabled style="background-color: transparent"></button>
+    <button type="button" data-chat-provider-model-picker data-popup-open>
+      <span data-chat-provider-model-picker-icon><span class="absolute" aria-hidden="true">AB</span></span>
+    </button>
   </form>
   <div data-thread-details-card></div>
   <div data-slot="composer-host"></div>
@@ -28,7 +33,12 @@ const fixture = reduced => `<!doctype html>
   <div data-slot="combobox-list" aria-multiselectable="true"><div data-slot="combobox-item" data-highlighted></div></div>
   <div data-panel-layout-controls><button data-pressed><svg></svg></button></div>
   <div data-message-role="assistant"><div class="tabular-nums"><button data-pressed><svg></svg></button></div></div>
-  <div data-slot="command-item" data-active><span data-slot="command-shortcut"></span></div>
+  <div data-slot="command-item" data-active>
+    <span class="text-foreground" style="color: white"></span>
+    <span class="text-muted-foreground" style="color: white"></span>
+    <span data-slot="command-shortcut"></span>
+  </div>
+  <button data-composer-context-control data-popup-open><svg class="lucide-shield-off"></svg></button>
   <button data-composer-permissions-trigger aria-expanded="true"><span data-composer-label></span></button>
   <div data-slot="popover-popup"><div data-model-picker-content><div role="radiogroup">
     <button role="radio" data-checked aria-checked="true"></button>
@@ -68,6 +78,7 @@ const fixture = reduced => `<!doctype html>
     checkEffect('[data-slot=popover-popup]', 'backdrop-filter');
     checkEffect('[data-slot=popover-popup]', 'background-image');
     check('[data-chat-header]', { height: '34px' }, '::after');
+    check('[data-workspace-area] > div', { 'background-color': 'rgba(0, 0, 0, 0)' });
     check('.messages-timeline-scroll', { '--workspace-titlebar-scroll-fade-height': '34px' });
     check('[data-slot=composer-host]', glass, '::before');
     check('[data-thread-details-card]', glass);
@@ -78,6 +89,10 @@ const fixture = reduced => `<!doctype html>
     check('[data-chat-header] svg', { color: ink });
     check('[data-popup-open] span', { color: ink });
     check('[data-slot=command-shortcut]', { color: ink });
+    check('.text-foreground', { color: ink });
+    check('.text-muted-foreground', { color: 'rgb(54, 48, 58)' });
+    check('[data-composer-context-control]', { 'background-color': accent });
+    check('[data-chat-provider-model-picker-icon] span', { color: 'rgb(255, 255, 255)', 'background-color': 'rgb(26, 40, 66)' });
     check('[data-panel-layout-controls] svg', { stroke: black });
     check('.tabular-nums svg', { stroke: black });
     check('[data-composer-label]', { color: black });
