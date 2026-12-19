@@ -14,6 +14,7 @@ const fixture = reduced => `<!doctype html>
 <style>:root { --theme-background-image: url("${image}"); }${theme.css}</style>
 <img src="${image}" hidden>
 <div data-slot="sidebar-wrapper">
+  <aside data-slot="sidebar-inner"></aside>
   <div data-chat-header><button data-pressed><svg></svg></button></div>
   <div class="messages-timeline-scroll"></div>
   <form data-chat-composer-form>
@@ -44,6 +45,11 @@ const fixture = reduced => `<!doctype html>
         if (actual !== value) errors.push([selector, key, actual, value]);
       }
     }
+    function checkEffect(selector, property, pseudo = null) {
+      const style = getComputedStyle(document.querySelector(selector), pseudo);
+      const value = style.getPropertyValue(property);
+      if (!value || value === 'none') errors.push(selector + ' missing ' + property);
+    }
     const accent = 'rgb(232, 171, 113)';
     const ink = 'rgb(21, 27, 40)';
     const black = 'rgb(0, 0, 0)';
@@ -55,9 +61,12 @@ const fixture = reduced => `<!doctype html>
       'background-size': '100% 200%',
       'background-position-y': reduced ? '100%' : '0%'
     }, '::before');
-    for (const [target, pseudo] of [['[data-slot=sidebar-wrapper]', '::before'], ['[data-chat-header]', '::after']]) {
-      if (getComputedStyle(document.querySelector(target), pseudo).maskImage === 'none') errors.push(target + ' missing fade');
-    }
+    check('body', { 'background-color': 'rgb(12, 20, 41)' });
+    checkEffect('[data-slot=sidebar-wrapper]', 'mask-image', '::before');
+    checkEffect('[data-chat-header]', 'mask-image', '::after');
+    checkEffect('[data-slot=sidebar-inner]', 'backdrop-filter');
+    checkEffect('[data-slot=popover-popup]', 'backdrop-filter');
+    checkEffect('[data-slot=popover-popup]', 'background-image');
     check('[data-chat-header]', { height: '34px' }, '::after');
     check('.messages-timeline-scroll', { '--workspace-titlebar-scroll-fade-height': '34px' });
     check('[data-slot=composer-host]', glass, '::before');
