@@ -26,3 +26,25 @@ This uses [T3 Code environment themes](https://github.com/pingdotgg/t3code/blob/
 ## Artwork
 
 The lighthouse and sea stack come from the “Waging War” sequence at 8:41 in Quadeca's [*Vanisher, Horizon Scraper*](https://www.youtube.com/watch?v=8oeOwmJa8vk&t=521s). This is an unofficial fan theme.
+
+## Editing the theme
+
+The JSON is the source of truth. To edit its CSS as ordinary text, run these commands from the repository root with `jq` installed.
+
+```sh
+theme=quadeca-vanisher-night.json
+work=$(mktemp -d) &&
+  jq -ej .css "$theme" > "$work/theme.css" &&
+  "${EDITOR:-vi}" "$work/theme.css" &&
+  jq -j .css "$theme" | diff -u - "$work/theme.css"
+```
+
+After reviewing the diff, run this in the same shell to replace only the CSS.
+
+```sh
+test -s "$work/theme.css" &&
+  jq --rawfile css "$work/theme.css" '.css = $css' "$theme" > "$work/theme.json" &&
+  mv "$work/theme.json" "$theme"
+```
+
+Run `node tests/theme.mjs` to check the scene and controls in both motion modes. Put `chrome-headless-shell` on your PATH or set `CHROME` to its path. Installation needs only the JSON and WebP.
