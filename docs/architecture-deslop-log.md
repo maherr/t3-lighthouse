@@ -1,6 +1,6 @@
 # Theme architecture review
 
-**Last updated:** 2026-12-19
+**Last updated:** 2026-12-21
 
 Opened 15 candidates. Paid 10 and carried 5. The starting tree was clean at
 `8cf50d8`. All six files appeared in the only commit. The theme JSON held all
@@ -23,6 +23,8 @@ contract. The preview, license and ignore rules needed no changes.
 | `7b67a3b` | Exercise the class-dependent controls below, including the permissions fallback. |
 
 ## Carried
+
+All items in this section were closed without work on 2026-12-21 by owner decision. The entries stay as evidence.
 
 T3 owns the markup. Removing representative classes in a synthetic fixture
 changed the results below. Broader selectors could style unrelated elements.
